@@ -1,0 +1,1 @@
+Need more information? [Open an issue](https://github.com/thibault-martinez/iota.lib.cpp/issues).
