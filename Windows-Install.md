@@ -38,7 +38,7 @@ This will generate a `iota.sln` file (that is, a Visual Studio solution).
 * Build the solution in the configuration (Debug, Release, ...) and for the platform (32, 64) of your choice.
 
 Then, you can update your VC++ project configuration:
-* *VC++ Directories > Include Directories*: Add `IOTA_FOLDER_PATH/includes` and `IOTA_FOLDER_PATH/tacopie/includes` (with the appropriate value of `IOTA_FOLDER_PATH`).
+* *VC++ Directories > Include Directories*: Add `IOTA_FOLDER_PATH/includes` (with the appropriate value of `IOTA_FOLDER_PATH`).
 * *VC++ Directories > Library Directories*: Add `IOTA_FOLDER_PATH/{Debug|Release|...}/` (with the appropriate value of `IOTA_FOLDER_PATH` and configuration).
 * *Linker > Input > Additional Dependencies*: Add `iota.lib`.
 
