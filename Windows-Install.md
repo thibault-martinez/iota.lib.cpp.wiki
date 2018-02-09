@@ -16,7 +16,7 @@ This documentation aims to provide the building steps for a Windows environment 
 * Appropriate terminal/shell
 * Git (throw command-line)
 * CMake (throw command-line)
-* VS 2013+ (for advanced C++11 support)
+* VS 2015+ (for advanced C++11 support)
 
 The library is based on `cmake` for the compilation. In order to build the library, you have to open a terminal and follow these steps:
 
