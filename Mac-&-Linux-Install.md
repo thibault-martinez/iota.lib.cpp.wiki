@@ -16,7 +16,7 @@ git clone --recursive https://github.com/thibault-martinez/iota.lib.cpp.git
 # Go inside the project directory
 cd iota.lib.cpp
 # Get dependencies submodule
-git submodule init && git submodule update
+git submodule updat --init
 # Create a build directory and move into it
 mkdir build && cd build
 # Generate the Makefile using CMake
