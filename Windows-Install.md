@@ -2,7 +2,6 @@
 This library currently uses C++11.
 
 It has the following depencies:
--   [Boost Multiprecision](https://github.com/boostorg/multiprecision) *expected to be already installed on your system or built by ourselves*
 -   [C++ Requests](https://github.com/whoshuu/cpr) *built by ourselves*
 -   [JSON For Modern C++](https://github.com/nlohmann/json) *built by ourselves*
 -   [Keccak Code Package](https://github.com/gvanas/KeccakCodePackage) *built by ourselves*
