@@ -68,10 +68,3 @@ If you get errors such as `undefined external symbol _impl_socket`, this is prob
 
 If so, manually add it the link as follow:
 `(tacopie)Project->Properties->Librarian->Additional Dependencies->(input)ws2_32.lib`
-
-## Can't find your boost
-If CMake is not able to detect your boost installation, you may need to guide it by using the `BOOST_ROOT` CMake variable
-
-```
-cmake . -DBOOST_ROOT=/path/to/boost/installation
-```
