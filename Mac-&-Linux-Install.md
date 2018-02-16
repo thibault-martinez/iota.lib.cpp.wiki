@@ -84,7 +84,7 @@ You can do one of the following:
 
 For more information about this issue, you can refer to:
 * https://github.com/thibault-martinez/iota.lib.cpp/issues/154
-* topcpporg/cinatra#13
-* warmcat/libwebsockets#683
+* https://github.com/topcpporg/cinatra/issues/13
+* https://github.com/warmcat/libwebsockets/issues/683
 * https://stackoverflow.com/questions/45878493/how-to-fix-undefined-symbols-for-architecture-x86-64-boost-asio-1-58
 * https://stackoverflow.com/questions/12592328/err-remove-thread-state-linker-error-on-libcurl-usage
