@@ -25,6 +25,11 @@ Note that this works better by compiling lib with a test file rather than linkin
 * run `callgrind_annotate callgrind.out.xxxx` to get a global report by file
 * run `callgrind_annotate callgrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
 
+# kcachegrind
+`kcachegrind` provides is an alternative to `cg_annotate` and `callgrind_annotate` to navigate through the reports. It provides a graphic interface that can be much more convenient depending on the context.
+
+* run `kcachegrind callgrind.out.xxx` or `kcachegrind cachegrind.out.xxx`
+
 # Approach
 Top-down approach can be interesting to focus on the relevant areas.
 
