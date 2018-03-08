@@ -34,5 +34,6 @@ Note that this works better by compiling lib with a test file rather than linkin
 Top-down approach can be interesting to focus on the relevant areas.
 
 Typically:
+* identify slow extended APIs based on google tests runtime.
 * identify slow components with `pprof`
 * once identified, find root cause using `cachegrind` and `callgrind`
