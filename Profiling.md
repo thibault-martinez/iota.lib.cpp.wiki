@@ -15,3 +15,12 @@ Note that this works better by compiling lib with a test file rather than linkin
 * run `cg_annotate cachegrind.out.xxxx` to get a global report by file
 * run `cg_annotate cachegrind.out.xxxx /abs/path/to/file.cpp` to get a line-by-line report for a specific file
 * run `cg_annotate cachegrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
+
+# callgrind
+`callgrind` helps diagnose which instructions are executed the most.
+Note that this works better by compiling lib with a test file rather than linking against it.
+
+* compile with `-g`
+* run `valgrind --tool=callgrind ./bin`
+* run `callgrind_annotate callgrind.out.xxxx` to get a global report by file
+* run `callgrind_annotate callgrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
