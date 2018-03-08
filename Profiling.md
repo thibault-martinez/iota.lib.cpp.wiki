@@ -24,3 +24,10 @@ Note that this works better by compiling lib with a test file rather than linkin
 * run `valgrind --tool=callgrind ./bin`
 * run `callgrind_annotate callgrind.out.xxxx` to get a global report by file
 * run `callgrind_annotate callgrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
+
+# Approach
+Top-down approach can be interesting to focus on the relevant areas.
+
+Typically:
+* identify slow components with `pprof`
+* once identified, find root cause using `cachegrind` and `callgrind`
