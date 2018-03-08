@@ -7,6 +7,33 @@ Note that this works better by compiling lib with a test file rather than linkin
 * run with `LDPRELOAD=/usr/lib/libprofiler.so CPUPROFILE=cpu.profile ./bin`
 * run `google-pprof --text cpu.profile ./bin` (switch to --gv, --pdf, --svg, ... depending on what output you prefer)
 
+#### Output
+![](https://image.ibb.co/nfVvHn/Screen_Shot_2018_03_07_at_11_57_47_PM.png)
+
+#### Interpretation
+* Each box in the graph corresponds to a single function
+* The boxes are sized according to the number of samples in which the function was running
+* An edge from box X to box Y indicates that X calls Y
+* The number along the edge is the number of times that call appears in a sample
+* If a call appears multiple times in a single sample, such as during recursive function calls, each appearance counts toward the edge weight.
+* For each box, the numbers xxx (yyy%) of zzz (ttt%) can be translated to: `local (percentage) of cumulative (percentage)`
+
+Basically, pprof works by doing `sampling`:
+* Program is run normally
+* Every regular interval (like 100 times a second), the program is interrupted and the callstacks are retrieved (it accounts as 1 sample).
+* Report is built based on these samples: if there are 100 samples and a function was caught running in 80 of them, then this function will have local=80 and the caller functions will have their `cumulative` adjusted by 80 accordingly (reflected by the node edges). Of course, the associated percentages are adjusted too.
+
+This means that:
+* The more samples, the more accurate the report but also the more impact on the runtime
+* `cumulative` helps to understand the caller-callee relationship and where do the most expensive call come from
+* `local` helps to understand which functions are effectively more costly
+
+Note that we are talking about CPU usage, so time spent executing the function overall. It is different from number of times the function is executed (which is **not** reported with pprof but can be retrieved with callgrind).
+
+[source 1](https://blog.golang.org/profiling-go-programs)
+[source 2](http://goog-perftools.sourceforge.net/doc/cpu_profiler.html)
+
+
 # cachegrind
 `cachegrind` helps diagnose data & instructions cache misses.
 Note that this works better by compiling lib with a test file rather than linking against it.
