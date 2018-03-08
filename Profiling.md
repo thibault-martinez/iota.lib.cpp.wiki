@@ -6,7 +6,7 @@ Note that this works better by compiling lib with a test file rather than linkin
 * compile with `-g` and link with `-lprofiler`
 * run with `LDPRELOAD=/usr/lib/libprofiler.so CPUPROFILE=cpu.profile ./bin`
 * run with `CPUPROFILE_FREQUENCY=xxx LDPRELOAD=/usr/lib/libprofiler.so CPUPROFILE=cpu.profile ./bin` to change the sample rate (100 by default, aka 100 samples per second). For more information about samples, refer to `interpretation` section.
-* run `google-pprof --text cpu.profile ./bin` (switch to --gv, --pdf, --svg, ... depending on what output you prefer)
+* run `google-pprof --text ./bin cpu.profile` (switch to --gv, --pdf, --svg, ... depending on what output you prefer)
 
 #### Output
 ![](https://image.ibb.co/nfVvHn/Screen_Shot_2018_03_07_at_11_57_47_PM.png)
