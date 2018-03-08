@@ -50,7 +50,18 @@ Note that this works better by compiling lib with a test file rather than linkin
 * compile with `-g`
 * run `valgrind --tool=callgrind ./bin`
 * run `callgrind_annotate callgrind.out.xxxx` to get a global report by file
+* run `callgrind_annotate callgrind.out.xxxx ./relative/path/to/file.cpp` to get a line-by-line report for a specific file
 * run `callgrind_annotate callgrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
+
+#### Output
+![](https://image.ibb.co/cH84A7/Screen_Shot_2018_03_07_at_11_49_53_PM.png)
+![](https://image.ibb.co/egAjA7/Screen_Shot_2018_03_07_at_11_50_14_PM.png)
+![](https://image.ibb.co/jJMD3S/Screen_Shot_2018_03_07_at_11_52_03_PM.png)
+
+#### Interpretation
+Interpretation is straightforward here: it simply reports how many time a given instruction has been run.
+
+Optimizing highly called areas or reducing the number of times they are executed is the right way to address it (if relevant of course: some instructions are called very frequently but have a slow impact on the overall runtime, so it should be combined with `pprof` report).
 
 # kcachegrind
 `kcachegrind` provides is an alternative to `cg_annotate` and `callgrind_annotate` to navigate through the reports. It provides a graphic interface that can be much more convenient depending on the context.
