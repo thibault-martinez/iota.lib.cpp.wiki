@@ -1,0 +1,17 @@
+# pprof
+`pprof` helps diagnose which functions use most of the CPU resources.
+Note that this works better by compiling lib with a test file rather than linking against it.
+
+* compile with `-g` and link with `-lprofiler`
+* run with `LDPRELOAD=/usr/lib/libprofiler.so CPUPROFILE=cpu.profile ./bin`
+* run `google-pprof --text cpu.profile ./bin` (switch to --gv, --pdf, --svg, ... depending on what output you prefer)
+
+# cachegrind
+`cachegrind` helps diagnose data & instructions cache misses.
+Note that this works better by compiling lib with a test file rather than linking against it.
+
+* compile with `-g`
+* run `valgrind --tool=cachegrind ./bin`
+* run `cg_annotate cachegrind.out.xxxx` to get a global report by file
+* run `cg_annotate cachegrind.out.xxxx /abs/path/to/file.cpp` to get a line-by-line report for a specific file
+* run `cg_annotate cachegrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
