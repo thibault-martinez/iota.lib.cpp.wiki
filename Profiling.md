@@ -2,6 +2,7 @@
 `pprof` helps diagnose which functions use most of the CPU resources.
 Note that this works better by compiling lib with a test file rather than linking against it.
 
+#### Run
 * compile with `-g` and link with `-lprofiler`
 * run with `LDPRELOAD=/usr/lib/libprofiler.so CPUPROFILE=cpu.profile ./bin`
 * run `google-pprof --text cpu.profile ./bin` (switch to --gv, --pdf, --svg, ... depending on what output you prefer)
@@ -10,16 +11,42 @@ Note that this works better by compiling lib with a test file rather than linkin
 `cachegrind` helps diagnose data & instructions cache misses.
 Note that this works better by compiling lib with a test file rather than linking against it.
 
+#### Run
 * compile with `-g`
 * run `valgrind --tool=cachegrind ./bin`
 * run `cg_annotate cachegrind.out.xxxx` to get a global report by file
 * run `cg_annotate cachegrind.out.xxxx /abs/path/to/file.cpp` to get a line-by-line report for a specific file
 * run `cg_annotate cachegrind.out.xxxx --auto=yes` to get a full line-by-line report for all files 
 
+#### Output
+![](https://image.ibb.co/md6MOS/Screen_Shot_2018_03_07_at_11_31_42_PM.png)
+![](https://image.ibb.co/jKP83S/Screen_Shot_2018_03_07_at_11_31_58_PM.png)
+![](https://image.ibb.co/gasviS/Screen_Shot_2018_03_07_at_11_32_52_PM.png)
+
+#### Interpretation
+* `I`: Instruction Cache
+* `I1`: L1 Instruction Cache
+* `LLi`: Last Level Instruction Cache (L2 on valgrind, simulates L3/L4/... basically last level for machines with more than 2 cache levels).
+* `D`: Data cache
+* `D1`: L1 Data cache
+* `LLd`: Last Level Data Cache (same as LLi)
+* `r`: read
+* `w`: write
+* `mr`: miss on read
+* `mw`: miss on write
+* `Dmr`, `D1mr`, `LLdmr`, ... combination of cache type and action type (e.g: `D1mr` is miss on read for L1 Data cache)
+
+Misses are easy to spot, especially on the line-by-line detail.
+
+If one line has a high rate of data misses, it may be interesting to reorganize the way the data is accessed to take profit of cache locality.
+
+Not sure how to address instructions misses.
+
 # callgrind
 `callgrind` helps diagnose which instructions are executed the most.
 Note that this works better by compiling lib with a test file rather than linking against it.
 
+#### Run
 * compile with `-g`
 * run `valgrind --tool=callgrind ./bin`
 * run `callgrind_annotate callgrind.out.xxxx` to get a global report by file
@@ -28,6 +55,7 @@ Note that this works better by compiling lib with a test file rather than linkin
 # kcachegrind
 `kcachegrind` provides is an alternative to `cg_annotate` and `callgrind_annotate` to navigate through the reports. It provides a graphic interface that can be much more convenient depending on the context.
 
+#### Run
 * run `kcachegrind callgrind.out.xxx` or `kcachegrind cachegrind.out.xxx`
 
 # Approach
