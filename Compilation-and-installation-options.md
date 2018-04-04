@@ -10,3 +10,6 @@ cmake -DCMAKE_INSTALL_PREFIX=/destination/path ..
 ```bash
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 ```
+
+# Keccak Embedded Optimizations
+Please refer to the [embedded wiki page](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Embedded#keccak).
