@@ -2,4 +2,5 @@
 * [Compilation Customization](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Compilation-and-installation-options)
 * [Core API](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Core-API)
 * [Extended API](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Extended-API)
+* [Embedded](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Embedded)
 * [Examples](https://github.com/thibault-martinez/iota.lib.cpp/wiki/Examples)
